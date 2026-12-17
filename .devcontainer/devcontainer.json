@@ -1,0 +1,22 @@
+
+{
+  "name": "Tiny10 Virtual Machine",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Tiny10 Desktop",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "containerEnv": {
+    "WORKSPACE_DIR": "${containerWorkspaceFolder}"
+  },
+  "remoteUser": "root",
+  "overrideCommand": false,
+  "shutdownAction": "stopContainer"
+}
